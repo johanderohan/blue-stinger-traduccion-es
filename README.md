@@ -16,12 +16,12 @@ aplicarlo.
 
 ## Estado
 
-Última versión: **[v1.0 — Primera versión](../../releases/tag/v1.0)**. Estado: **en revisión**.
+Última versión: **[v1.1 — Arranque con BIOS y terminales](../../releases/tag/v1.1)**. Estado: **en revisión**.
 
 | Parte | Estado |
 |---|---|
 | Mensajes, objetos, descripciones, puertas, tiendas, guardado | Traducidos (571 textos distintos, 1.417 apariciones) |
-| Menús, terminales de ordenador, marcador y opciones | Traducidos (548 textos) |
+| Menús, terminales de ordenador, marcador y opciones | Traducidos (556 textos) |
 | Subtítulos de las escenas habladas | **Añadidos**: 857 subtítulos en 191 escenas, sincronizados con la voz |
 | Subtítulos de los vídeos | **Añadidos** en 9 vídeos (prólogo, escenas y finales) |
 | Rótulos de interfaz en imagen | Traducidos (menú de título, guardar/cargar, armas del marcador…) |
@@ -35,7 +35,14 @@ revisión humana independiente.
 
 ### Cómo se ha comprobado
 
-Todo en emulador (Flycast), no en una Dreamcast real:
+En la **1.1** se ha corregido la vuelta al menú de Dreamcast con la BIOS de la consola.
+En Flycast se ha llegado al muelle desde una partida nueva tanto con BIOS como con HLE.
+En Redream se ha comprobado el arranque con BIOS hasta «PULSA START».
+También se han completado 17 mensajes de terminal que aparecían en inglés o mezclaban
+los dos idiomas. Se han mostrado en pantalla mediante pruebas dirigidas y se han
+verificado las 61 entradas de la tabla de terminales.
+
+#### Pruebas anteriores en Flycast
 
 - **Jugado desde partida nueva**: arranque con y sin VMU, título y opciones, vídeo de introducción
   completo con subtítulos, primeras zonas del puerto, primera conversación por radio con
@@ -51,11 +58,16 @@ Todo en emulador (Flycast), no en una Dreamcast real:
 
 - No se ha jugado de principio a fin: la mayoría de escenas y salas se han comprobado de forma
   dirigida, no en el orden de la historia.
-- No se ha probado en hardware real.
+- Queda por confirmar el arranque en Dreamcast con GDEMU y GDMenu y la secuencia completa de la esclusa del superviviente.
 - Si abres el menú durante una escena hablada, el subtítulo se muestra en la parte superior.
 - Se mantienen en inglés los logotipos y carteles del escenario, el texto grabado en los vídeos
   (se subtitula debajo) y algunos rótulos decorativos diminutos.
 - Algunas pausas del doblaje son muy breves y su subtítulo pasa rápido.
+
+## Historial de versiones
+
+- **1.1** Corrige el arranque con BIOS en Flycast y Redream y completa 17 mensajes de terminal.
+- **1.0** Primera versión en castellano con subtítulos para escenas habladas y vídeos.
 
 ## Cómo aplicar el parche
 
@@ -82,10 +94,10 @@ El parche modifica **solo la pista 3** de la imagen Redump del juego.
 4. Aplica el parche a la pista 3:
    - **Windows**: [Delta Patcher](https://github.com/marco-calautti/DeltaPatcher/releases)
    - **Linux / macOS**:
-     `xdelta3 -d -s "Blue Stinger (USA) (Track 3).bin" Blue.Stinger.ES.v1.0.xdelta "Track 3 traducida.bin"`
+     `xdelta3 -d -s "Blue Stinger (USA) (Track 3).bin" Blue.Stinger.ES.v1.1.xdelta "Track 3 traducida.bin"`
 5. Sustituye la pista 3 por la traducida **con el mismo nombre de archivo**
    (`Blue Stinger (USA) (Track 3).bin`). Las pistas 1 y 2 y el `.cue` no cambian.
-6. Para **v1.0**, la pista 3 resultante tiene MD5 **`be798efe350923d599ad806cd537b0f5`**
+6. Para **v1.1**, la pista 3 resultante tiene MD5 **`c711fc9b33fb022f58777cae42e306b6`**
    y el mismo tamaño que la original.
 7. Carga el `.cue` en tu emulador (probado en Flycast).
 
